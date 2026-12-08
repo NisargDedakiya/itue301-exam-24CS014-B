@@ -95,6 +95,8 @@ node --check backend/server.js
 
 There is genuine smoke evidence from local MongoDB in `docs/testing/api-smoke-test.txt`. Full automated test coverage remains a roadmap item; see `docs/TESTING.md` for the verified checks and environment-dependent checks.
 
+Doctor login and lazy-loading verification is documented in [docs/DOCTOR_LOGIN_AND_LAZY_LOADING_VERIFICATION.md](docs/DOCTOR_LOGIN_AND_LAZY_LOADING_VERIFICATION.md).
+
 ## Readiness and limitations
 
 MediSlot is development- and portfolio-ready. It is not represented as production-ready for real healthcare use: deployment needs HTTPS, managed secrets, audited privacy controls, centralized logs, monitoring, backups, rate limiting and applicable healthcare compliance review. The reminder system is intentionally an in-process simulation and does not send SMS.
