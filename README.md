@@ -59,6 +59,10 @@ Public routes include `/`, `/about`, `/services`, `/departments`, `/doctors`, `/
 
 Admin routes include `/admin`, `/admin/appointments`, `/admin/doctors`, `/admin/patients`, `/admin/departments`, `/admin/schedule`, `/admin/analytics`, `/admin/reports`, `/admin/audit-logs`, `/admin/settings` and `/admin/profile`. Provision the first administrator with `npm run create-admin --prefix backend`; public registration can never create an admin.
 
+## V4 Admin Command Center
+
+MediSlot V4 adds a protected clinic operations portal for real MongoDB-backed summaries, appointments, doctors, patients, departments, clinic settings and append-oriented audit logs. Admin access is provisioned out of band with `backend/scripts/createAdmin.js`; credentials are never stored in source control or public registration flows. See `docs/V4_ADMIN_IMPLEMENTATION_REPORT.md` for verified scope and remaining hardening work.
+
 ## Architecture and security
 
 The frontend calls a reusable API service and stores only safe authentication metadata in localStorage for this development application. The backend verifies a one-hour JWT on protected routes, applies role authorization, validates request data before database queries and returns safe error messages. Doctor records now have a `userId` association; availability and appointment status operations are restricted to the owning/assigned doctor.
