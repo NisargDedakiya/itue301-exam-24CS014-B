@@ -1,0 +1,8 @@
+Executed locally against MongoDB at mongodb://127.0.0.1:27017/medislot.
+
+POST /api/v1/auth/login (patient1@example.com) -> 200
+GET /api/v1/doctors -> 200, X-Cache: MISS then HIT on repeat
+POST /api/v1/appointments with video fee input 999 -> 201, server fee 400
+Reminder ordering observed: reminder start, HTTP 201, reminder done.
+
+This is retained as genuine development smoke evidence, not a complete test report.

@@ -1,52 +1,91 @@
 # MediSlot — Clinic Appointment Booking System
 
-CHARUSAT · CSPIT / DEPSTAR · ITUE301 · Open-Book Practical Examination · Set B
+MediSlot is a full-stack healthcare appointment management platform. Patients can create accounts, book and track visits, filter their history and cancel eligible bookings. Doctors can manage availability and progress appointments through their clinical workflow.
 
-Student: **[Name]** · Roll number: **[ROLL-NUMBER]** · Batch: **[BATCH]**
+## Features
 
-MediSlot is a beginner-friendly MERN appointment booking system with JWT authentication, role-aware routing, MongoDB persistence, doctor caching, appointment conflict protection, and an asynchronous reminder event.
+- React and Vite single-page frontend with protected role-aware routes.
+- JWT authentication with bcrypt password hashing and patient-only public registration.
+- MongoDB persistence with validation, timestamps, indexes and active-slot uniqueness.
+- Server-authoritative consultation fees: video visits cost 80% of the in-person fee.
+- Doctor availability cache with HIT/MISS headers and invalidation.
+- Non-blocking appointment reminder event using Node.js EventEmitter.
+- Functional doctor dashboard with availability toggle, search, filters and status actions.
 
-## Run locally
+## Technology stack
 
-1. Install MongoDB Community Server and start it.
-2. Copy `backend/.env.example` to `backend/.env` and set a long `JWT_SECRET`.
-3. Run `npm run install:all` from the root.
-4. Seed data: `npm run seed --prefix backend`.
-5. Start API: `npm run dev --prefix backend`.
-6. Start frontend: `npm run dev --prefix frontend`.
+React, Vite, React Router, Context API, JavaScript, CSS, Node.js, Express, MongoDB, Mongoose, JWT, bcrypt, node-cache and dotenv.
 
-Development accounts are printed by the seed script. Default seed password is `MediSlot123!` unless `SEED_PASSWORD` is set.
+## Local setup
 
-## API
+Prerequisites: Node.js 20+, MongoDB Community Server or MongoDB Atlas.
 
-`POST /api/v1/auth/register`, `POST /api/v1/auth/login`, `GET /api/v1/doctors`, `PATCH /api/v1/doctors/:id`, `POST /api/v1/appointments`, `GET /api/v1/appointments/my`, `PATCH /api/v1/appointments/:id/cancel`, and `PATCH /api/v1/appointments/:id/status`.
+```powershell
+Copy-Item backend/.env.example backend/.env
+Copy-Item frontend/.env.example frontend/.env
+npm run install:all
+npm run seed --prefix backend
+npm start --prefix backend
+npm run dev --prefix frontend
+```
 
-The API is Richardson Maturity Model Level 2: resource-oriented endpoints, HTTP methods, and meaningful status codes. It does not reach Level 3 because it has no HATEOAS controls.
+Frontend runs at `http://localhost:5173` and the API at `http://localhost:5000`.
 
-## Architecture and business rules
+Set `MONGO_URI`, `JWT_SECRET`, and optionally `SEED_PASSWORD` in `backend/.env`. Set `VITE_API_URL` in `frontend/.env`. Never commit real `.env` files.
 
-Patients can book, view, filter, cancel booked appointments, and rebook released slots. Doctors are seeded accounts and can advance status through booked → checked-in → in-consultation → completed. Server-side fee calculation ignores client fees. Appointment dates are normalized to UTC midnight, with an application clash check and partial unique active-slot index.
+## Development accounts
 
-`node-cache` uses `doctors:all` with a 60-second TTL and X-Cache HIT/MISS headers. Availability updates invalidate the cache. An EventEmitter emits `appointment-booked`; the listener simulates a two-second reminder without delaying the HTTP response.
+The idempotent seed command creates two patient accounts and one doctor account using example.com addresses. The default local password is `MediSlot123!`; set `SEED_PASSWORD` before seeding to use another password. The doctor account is associated with the seeded Dr. Aditi Shah profile. Existing appointments are preserved.
 
-## Build evidence
+## API summary
 
-| Build configuration | Main JS | Gzip | Evidence |
-|---|---:|---:|---|
-| Before lazy loading | Not run | Not run | `evidence/build-before-lazy.txt` |
-| After lazy loading | 269.43 kB | 85.61 kB | `evidence/build-after-lazy.txt` |
+| Method | Endpoint | Access |
+|---|---|---|
+| POST | `/api/v1/auth/register` | Public |
+| POST | `/api/v1/auth/login` | Public |
+| GET | `/api/v1/doctors` | Public |
+| GET | `/api/v1/doctors/me` | Doctor |
+| PATCH | `/api/v1/doctors/me` | Doctor |
+| PATCH | `/api/v1/doctors/:id` | Owning doctor |
+| POST | `/api/v1/appointments` | Patient |
+| GET | `/api/v1/appointments/my` | Patient |
+| GET | `/api/v1/appointments/doctor` | Doctor |
+| PATCH | `/api/v1/appointments/:id/cancel` | Owning patient |
+| PATCH | `/api/v1/appointments/:id/status` | Assigned doctor |
 
-The lazy build also emits a separate `DoctorPanel-bmqAF4rx.js` chunk (1.05 kB, 0.41 kB gzip). Initial main-bundle size is different from total application JavaScript because the lazy chunk is downloaded only when the doctor route is opened.
+## Architecture and security
 
-## Evidence and testing
+The frontend calls a reusable API service and stores only safe authentication metadata in localStorage for this development application. The backend verifies a one-hour JWT on protected routes, applies role authorization, validates request data before database queries and returns safe error messages. Doctor records now have a `userId` association; availability and appointment status operations are restricted to the owning/assigned doctor.
 
-MongoDB is required for genuine API evidence. The `evidence/` folder is reserved for measured build, cache, event, and browser artifacts; no fabricated measurements are included. Run `npm run build --prefix frontend` to create the production build and verify the lazy DoctorPanel chunk. Browser evidence can be captured in Chrome DevTools with Slow 3G and disabled cache.
+Appointment dates are normalized to UTC midnight while preserving the Indian clinic calendar date. A normal clash query provides a fast user-facing conflict response, while the MongoDB partial unique index on active statuses is the concurrency safeguard. Cancelled records remain stored and release their slot.
 
-Scaling: local node-cache becomes inconsistent across three backend instances, so use shared Redis and coordinated invalidation. In-process EventEmitter is neither durable nor shared, so use BullMQ with Redis. MongoDB active-slot uniqueness prevents races across instances. Keep API instances stateless with shared persistence, cache, job infrastructure, and JWT configuration.
+## Performance and background work
 
-## Known limitations
+Doctor lists use the `doctors:all` node-cache key with a 60-second TTL. Updating a doctor invalidates this key. `React.lazy` keeps the doctor dashboard in a separate chunk. Appointment creation emits `appointment-booked`; the listener logs a simulated two-second reminder without delaying the HTTP response.
 
-MongoDB and screenshot evidence require a local environment. Doctor status updates are intentionally a compact examination panel; a production system would associate a doctor user with a Doctor document and restrict appointments by ownership.
+Genuine historical build/smoke evidence is retained in `docs/performance/` and `docs/testing/`. No unexecuted measurements are presented as passed.
 
-# itue301-exam-24CS014-B
+## Documentation
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [API](docs/API.md)
+- [Database](docs/DATABASE.md)
+- [Security](docs/SECURITY.md)
+- [Performance](docs/PERFORMANCE.md)
+- [Testing](docs/TESTING.md)
+- [Deployment](docs/DEPLOYMENT.md)
+- [Final audit report](docs/FINAL_AUDIT_REPORT.md)
+
+## Testing and build
+
+```powershell
+npm run build --prefix frontend
+node --check backend/server.js
+```
+
+There is genuine smoke evidence from local MongoDB in `docs/testing/api-smoke-test.txt`. Full automated test coverage remains a roadmap item; see `docs/TESTING.md` for the verified checks and environment-dependent checks.
+
+## Readiness and limitations
+
+MediSlot is development- and portfolio-ready. It is not represented as production-ready for real healthcare use: deployment needs HTTPS, managed secrets, audited privacy controls, centralized logs, monitoring, backups, rate limiting and applicable healthcare compliance review. The reminder system is intentionally an in-process simulation and does not send SMS.
 

@@ -1,0 +1,1 @@
+Baseline was not captured in the original implementation. A fresh temporary static-import baseline should be measured before comparing bundle sizes.
