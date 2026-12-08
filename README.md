@@ -5,6 +5,7 @@ MediSlot is a full-stack healthcare appointment management platform. Patients ca
 ## Features
 
 - Public clinic website with homepage, departments, services, doctor directory and contact routes.
+- Admin Command Center with protected clinic operations APIs and responsive management shell.
 - React and Vite single-page frontend with protected role-aware routes.
 - JWT authentication with bcrypt password hashing and patient-only public registration.
 - MongoDB persistence with validation, timestamps, indexes and active-slot uniqueness.
@@ -55,6 +56,8 @@ The idempotent seed command creates two patient accounts and one doctor account 
 | PATCH | `/api/v1/appointments/:id/status` | Assigned doctor |
 
 Public routes include `/`, `/about`, `/services`, `/departments`, `/doctors`, `/contact` and `/login`. Authenticated routes include `/dashboard`, `/book`, `/my-appointments`, `/doctor` and `/profile`.
+
+Admin routes include `/admin`, `/admin/appointments`, `/admin/doctors`, `/admin/patients`, `/admin/departments`, `/admin/schedule`, `/admin/analytics`, `/admin/reports`, `/admin/audit-logs`, `/admin/settings` and `/admin/profile`. Provision the first administrator with `npm run create-admin --prefix backend`; public registration can never create an admin.
 
 ## Architecture and security
 

@@ -19,6 +19,7 @@ app.get('/health',async(req,res)=>res.json({success:true,status:'ok',service:'me
 app.use('/api/v1/auth',require('./routes/authRoutes'));
 app.use('/api/v1/doctors',require('./routes/doctorRoutes'));
 app.use('/api/v1/appointments',require('./routes/appointmentRoutes'));
+app.use('/api/v1/admin',require('./routes/adminRoutes'));
 app.use(require('./middleware/notFound'));
 app.use(require('./middleware/errorHandler'));
 
