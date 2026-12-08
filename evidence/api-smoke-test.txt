@@ -1,0 +1,12 @@
+Executed 08/12/2026 against local MongoDB at mongodb://127.0.0.1:27017/medislot.
+
+POST /api/v1/auth/login (patient1@example.com) -> 200
+GET /api/v1/doctors -> 200, X-Cache: MISS then HIT on repeat
+POST /api/v1/appointments with video fee input 999 -> 201, server fee 400
+Reminder ordering observed:
+[REMINDER] start ... MS-1796716999294-976390
+[POST] [/api/v1/appointments] [201] [96.17 ms]
+[REMINDER] done ... MS-1796716999294-976390
+
+The appointment remains in the local MongoDB database for inspection. Additional exhaustive examination cases are not marked passed unless run manually.
+

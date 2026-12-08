@@ -1,0 +1,2 @@
+NOT RUN — baseline requires temporarily replacing the lazy import with a static import and running the build. The current production build is the verified lazy-loading result in build-after-lazy.txt.
+

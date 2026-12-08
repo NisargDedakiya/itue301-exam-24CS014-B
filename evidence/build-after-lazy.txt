@@ -1,0 +1,9 @@
+> npm run build --prefix frontend
+vite v8.4.1 building client environment for production...
+✓ 34 modules transformed.
+dist/index.html                        0.16 kB │ gzip:  0.14 kB
+dist/assets/index-C_1CNg6Y.css         3.95 kB │ gzip:  1.35 kB
+dist/assets/DoctorPanel-bmqAF4rx.js    1.05 kB │ gzip:  0.41 kB
+dist/assets/index-nod-c6wF.js        269.43 kB │ gzip: 85.61 kB
+✓ built in 289ms
+

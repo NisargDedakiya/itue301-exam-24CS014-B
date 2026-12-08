@@ -1,0 +1,5 @@
+const User=require('../models/User'); const bcrypt=require('bcrypt'); const jwt=require('jsonwebtoken');
+const safe=u=>({id:u._id,name:u.name,email:u.email,phone:u.phone,role:u.role});
+exports.register=async(req,res,next)=>{try{const {name,email,password,phone}=req.body;if(!name||!email||!password||!phone)return res.status(400).json({success:false,message:'Name, email, password and phone are required'});const hash=await bcrypt.hash(password,10);const u=await User.create({name,email:email.toLowerCase(),password:hash,phone,role:'patient'});res.status(201).json({success:true,message:'Registration successful',data:{user:safe(u)}});}catch(e){next(e);}};
+exports.login=async(req,res,next)=>{try{const {email,password}=req.body;const u=await User.findOne({email:email?.toLowerCase()}).select('+password');if(!u||!(await bcrypt.compare(password||'',u.password)))return res.status(401).json({success:false,message:'Invalid email or password'});const token=jwt.sign({id:u._id.toString(),role:u.role},process.env.JWT_SECRET,{expiresIn:'1h'});res.json({success:true,message:'Login successful',data:{token,user:safe(u)}});}catch(e){next(e);}};
+
