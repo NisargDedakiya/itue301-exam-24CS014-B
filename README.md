@@ -48,3 +48,5 @@ Scaling: local node-cache becomes inconsistent across three backend instances, s
 
 MongoDB and screenshot evidence require a local environment. Doctor status updates are intentionally a compact examination panel; a production system would associate a doctor user with a Doctor document and restrict appointments by ownership.
 
+# itue301-exam-24CS014-B
+
