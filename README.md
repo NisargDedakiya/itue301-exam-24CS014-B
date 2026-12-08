@@ -99,3 +99,7 @@ There is genuine smoke evidence from local MongoDB in `docs/testing/api-smoke-te
 
 MediSlot is development- and portfolio-ready. It is not represented as production-ready for real healthcare use: deployment needs HTTPS, managed secrets, audited privacy controls, centralized logs, monitoring, backups, rate limiting and applicable healthcare compliance review. The reminder system is intentionally an in-process simulation and does not send SMS.
 
+### Admin navigation reliability
+
+Admin nested routes are keyed by pathname so Doctors, Departments and other command-center sections remount and refetch their data correctly during client-side navigation. A production build verification is part of the release workflow.
+
